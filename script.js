@@ -56,14 +56,10 @@ const PRODUTOS = [
           e com  &aviso  para ignorar o "já vi hoje". Ex.: seusite.github.io/open-box/?dia=3&aviso */
 const AVISOS = [
   {
-    id: "exemplo-quarta",
-    ativo: false,
-    dias: [4],
-    titulo: "Quarta do Chocolate",
-    texto: "Hoje o KitKat e o Ouro Branco estão em promoção.\nAproveite!",
-    imagem: "",
-    botao: "Ver promoções",
-    soPromocoes: true,
+    id: "recesso",
+    ativo: true,
+    imagem: "Aviso de Recesso OpenBox.png",
+    botao: "Ok",
   },
 ];
 
