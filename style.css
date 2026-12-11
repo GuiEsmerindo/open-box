@@ -149,7 +149,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--azul-claro);outline
 .aviso{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
 .aviso-fundo{position:absolute;inset:0;background:rgba(0,0,0,.7)}
 .aviso-caixa{position:relative;width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--fundo);border:1px solid var(--linha);border-radius:22px;animation:sobe .2s ease-out}
-.aviso-img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:21px 21px 0 0}
+.aviso-img{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);object-fit:contain;border-radius:21px 21px 0 0}
 .aviso-img[hidden]{display:none}
 .aviso-corpo{padding:22px 22px 22px;display:flex;flex-direction:column;gap:12px}
 .aviso-corpo h2{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;line-height:1.05;letter-spacing:-.02em;color:#fff;padding-right:36px}
@@ -170,3 +170,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--azul-claro);outline
 .radio span{display:flex;flex-direction:column;gap:2px;font-size:16px;color:#fff}
 .radio small{font-size:13px;color:var(--azul-claro)}
 .btn-prim:disabled{opacity:.45;cursor:not-allowed}
+
+/* Aviso com imagem: a caixa se ajusta à imagem inteira (sem cortar) em celular e computador */
+.aviso-caixa:has(.aviso-img:not([hidden])){width:auto;max-width:min(calc(100vw - 40px),440px)}
+.aviso-caixa:has(.aviso-img:not([hidden])) .aviso-img{width:auto;max-width:100%;margin:0 auto}
+.aviso-caixa:has(.aviso-img:not([hidden])) .aviso-corpo{padding:14px 16px 16px}
+.aviso-corpo h2:empty{display:none}
