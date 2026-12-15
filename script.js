@@ -28,7 +28,7 @@ const LINK_SUGESTAO = "https://forms.gle/1CDVpfFGvDW3VBPo7";
         ate: "2026-11-30"       → até essa data (inclusive)
    Exemplo: oferta: { preco: 5.90, dias: [3] }  → "De R$ 7,00 por R$ 5,90" só às quartas. */
 const PRODUTOS = [
-  { nome: "Água C/ Gás", descricao: "510ml", esgotado: true, tipo: "Bebidas", preco: 3.80, imagem: "https://apoioentrega.vteximg.com.br/arquivos/ids/1911515/139272_0.png", promo: null, ativo: true },
+  { nome: "Água C/ Gás", descricao: "510ml", emBreve: true, tipo: "Bebidas", preco: 3.80, imagem: "https://apoioentrega.vteximg.com.br/arquivos/ids/1911515/139272_0.png", promo: null, ativo: true },
   { nome: "Red Bull", descricao: "250ml", emBreve: true, sabores: ["Tradicional", "Tradicional Zero"], tipo: "Bebidas", preco: 12.00, imagem: "https://res.cloudinary.com/piramides/image/upload/c_fill,h_564,w_395/v1/products/862-red-bull-lata-250ml-regular-24un.20260925095651.png", promo: null, ativo: true },
   { nome: "Monster", descricao: "437ml", emBreve: true, sabores: ["Tradicional", "Tradicional Zero", "Mango Loco", "Mango Loco Zero", {nome: "Pipeline Punch", esgotado: true}], tipo: "Bebidas", preco: 12.00, imagem: "https://edge.osuper.com.br/JHFyjJ5KBpc6R5LjJHbUEJzGLp4=/1600x0/smart/https://osuper-ecommerce-koch.s3.sa-east-1.amazonaws.com/e50785a3-EnergticoMonsterUltraSemAcar473Ml_75539.png", promo: null, ativo: true },
   { nome: "Coca-Cola Mini", descricao: "200ml", emBreve: true, sabores: ["Normal", "Zero"], tipo: "Bebidas", preco: 3.50, imagem: "https://coopsp.vtexassets.com/arquivos/ids/249034/56298.png", promo: null, ativo: false },
