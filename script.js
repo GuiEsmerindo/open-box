@@ -64,7 +64,7 @@ const AVISOS = [
   {
     id: "recesso",
     ativo: true,
-    imagem: "Aviso de Recesso OpenBox.png",
+    imagem: "OpenBox em Recesso_ Boas Festas!.png",
     botao: "Ok",
   },
 ];
