@@ -176,3 +176,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--azul-claro);outline
 .aviso-caixa:has(.aviso-img:not([hidden])) .aviso-img{width:auto;max-width:100%;margin:0 auto}
 .aviso-caixa:has(.aviso-img:not([hidden])) .aviso-corpo{padding:14px 16px 16px}
 .aviso-corpo h2:empty{display:none}
+
+/* ===== EM BREVE ===== */
+.tag-embreve{flex:none;padding:7px 12px;border-radius:10px;background:rgba(72,165,213,.14);border:1px solid rgba(72,165,213,.5);color:var(--azul-claro);font-size:13px;font-weight:700;white-space:nowrap}
+.item.embreve .item-foto{opacity:.65}
+.item-previsao{margin-top:2px;font-size:13px;font-weight:600;color:var(--azul-claro)}
+.folha-lista li.sabor-embreve{font-weight:500}
+.folha-lista li small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--azul-claro)}

@@ -11,6 +11,12 @@ const LINK_SUGESTAO = "https://forms.gle/1CDVpfFGvDW3VBPo7";
    imagem: link da imagem ou nome do arquivo (deixe "" para não mostrar foto).
    sabores: lista de sabores (veja "Ver sabores"). Sabor esgotado: { nome: "Mango Loco", esgotado: true }
    esgotado: true → marca o produto inteiro como esgotado.
+   emBreve: true  → marca o produto como "Em breve": aparece no cardápio, mas ainda não dá para pedir.
+                    Com previsão:  emBreve: "Chega dia 20/12"   (o texto aparece embaixo do nome)
+                    Em um sabor:   { nome: "Mango Loco Zero", emBreve: true }
+                    O preço é opcional: sem  preco, o cardápio não mostra valor.
+                    Se esgotado e emBreve estiverem juntos, vale esgotado.
+                    Quando o produto chegar, apague o emBreve (ou troque por false) e ele já pode ser pedido.
 
    PROMOÇÃO "LEVE X POR Y":   promo: { qtd: 4, preco: 10.00 }     (sem promoção: null)
    OFERTA "DE / POR":         oferta: { preco: 5.90 }
@@ -28,16 +34,16 @@ const PRODUTOS = [
   { nome: "Coca-Cola Mini", descricao: "200ml", sabores: ["Normal", "Zero"], tipo: "Bebidas", preco: 3.50, imagem: "https://coopsp.vtexassets.com/arquivos/ids/249034/56298.png", promo: null, ativo: false },
   { nome: "Coca-Cola Lata", descricao: "350ml", sabores: ["Normal", "Zero"], tipo: "Bebidas", preco: 7.00, imagem: "https://pipocao.agilecdn.com.br/13208.jpg", promo: null, ativo: true },
   { nome: "Esportivo 2 Lts", esgotado: true, descricao: "", sabores: ["Maçã"], tipo: "Bebidas", preco: 8.60, imagem: "https://refrigerantesesportivo.com.br/wp-content/uploads/2026/06/2-esportivo-carrossel-Guarana-2L.webp", promo: null, ativo: true },
-  { nome: "Coca-Cola 2 Lts", descricao: "", tipo: "Bebidas", preco: 14.80, imagem: "https://phygital-files.mercafacil.com/princesa/uploads/produto/refrigerante_original_coca_cola_pet_2500ml_59fe5b72-9150-414f-adfc-8a3c2c440f14.png", promo: null, ativo: true },
+  { nome: "Coca-Cola 2 Lts", esgotado: true, descricao: "", tipo: "Bebidas", preco: 14.80, imagem: "https://phygital-files.mercafacil.com/princesa/uploads/produto/refrigerante_original_coca_cola_pet_2500ml_59fe5b72-9150-414f-adfc-8a3c2c440f14.png", promo: null, ativo: true },
   { nome: "Amendoim Mendorato", descricao: "24g", tipo: "Salgadinhos", preco: 2.50, imagem: "https://phygital-files.mercafacil.com/catalogo/uploads/produto/amendoim_japones_mendorato_45g_91920d3c-1fb4-43fa-87e3-a457e8504c0c.png", promo: null, ativo: true },
   { nome: "Doritos", descricao: "120g", esgotado: true, tipo: "Salgadinhos", preco: 14.90, imagem: "https://images.tcdn.com.br/img/img_prod/1176430/salgadinho_doritos_queijo_nacho_120g_18849_1_37da41f31446d05e392f9f74a3fd4f1d.png", promo: null, ativo: true },
   { nome: "Batata Lays", descricao: "62g", esgotado: true, sabores: [{nome: "Clássica", esgotado: true }, "Sour Cream"], tipo: "Salgadinhos", preco: 13.80, imagem: "https://hiperideal.vtexassets.com/arquivos/ids/235268/2204200.png", promo: null, ativo: true },
   { nome: "Batata Ruffles", esgotado: true, descricao: "68g", sabores: ["Clássica"], tipo: "Salgadinhos", preco: 13.80, imagem: "https://phygital-files.mercafacil.com/catalogo/uploads/produto/batata_frita_ondulada_original_elma_chips_ruffles_pacote_115g_43b7f8c4-d793-4a85-9401-e1bc19a95988.png", promo: null, ativo: true },
-  { nome: "Torcida", descricao: "60g", sabores: ["Churrasco", {nome: "Queijo", esgotado: true}, "Costela e Limão", {nome: "Pimenta Mexicana", esgotado: true}], tipo: "Salgadinhos", preco: 4.30, imagem: "https://gddistribuidor.agilecdn.com.br/5904.png", promo: null, ativo: true },
-  { nome: "Halls", sabores:[{nome: "Extra Forte", esgotado: true}, "Morango"], tipo: "Doces", preco: 2.50, imagem: "https://img.superhoje.com/img.produtos/78938816/img_1200_1.png", ativo: true },  
-  { nome: "Fini", descricao: "15g", sabores:[{nome: "Dentadura", esgotado: true}, "Beijo"], tipo: "Doces", preco: 2.00, imagem: "https://intranet.multquimica.com.br/wp-content/uploads/2025/08/finibeijos.png", ativo: true }, 
+  { nome: "Torcida", descricao: "60g", sabores: ["Churrasco", {nome: "Queijo", esgotado: true}, "Costela e Limão", "Pimenta Mexicana"], tipo: "Salgadinhos", preco: 4.30, imagem: "https://gddistribuidor.agilecdn.com.br/5904.png", promo: null, ativo: true },
+  { nome: "Halls", esgotado: true,sabores:[{nome: "Extra Forte", esgotado: true}, "Morango"], tipo: "Doces", preco: 2.50, imagem: "https://img.superhoje.com/img.produtos/78938816/img_1200_1.png", ativo: true },  
+  { nome: "Fini", esgotado: true , descricao: "15g", sabores:[{nome: "Dentadura", esgotado: true}, "Beijo"], tipo: "Doces", preco: 2.00, imagem: "https://intranet.multquimica.com.br/wp-content/uploads/2025/08/finibeijos.png", ativo: true }, 
   { nome: "Ouro Branco", esgotado: true, descricao: "", tipo: "Chocolates", preco: 3.00, imagem: "https://assets.jokrtech.com/small_PROD_150802003_P1_28e61fdaa9.png", promo: { qtd: 4, preco: 10.00 }, ativo: false },
-  { nome: "Trento", sabores: ["Chocolate 29g", {nome:"Duo 29g (Chocolate Branco e ao Leite)", esgotado: true}], descricao: "", tipo: "Chocolates", preco: 4.00, imagem: "https://phygital-files.mercafacil.com/catalogo/uploads/produto/wafer_recheio_chocolate_cobertura_chocolate_ao_leite_trento_pacote_32g_3e32eaa4-abe7-41c1-b3b1-8b01c35f4108.png", promo: null, ativo: true },
+  { nome: "Trento", esgotado: true, sabores: ["Chocolate 29g", {nome:"Duo 29g (Chocolate Branco e ao Leite)", esgotado: true}], descricao: "", tipo: "Chocolates", preco: 4.00, imagem: "https://phygital-files.mercafacil.com/catalogo/uploads/produto/wafer_recheio_chocolate_cobertura_chocolate_ao_leite_trento_pacote_32g_3e32eaa4-abe7-41c1-b3b1-8b01c35f4108.png", promo: null, ativo: true },
   { nome: "KitKat", esgotado: true, descricao: "", tipo: "Chocolates", preco: 6.00, imagem: "https://assets.ibecom.com.br/ib.item.image.large/l-d2e29f027e724f08b63e2bb553cf7f0e.png", promo: { qtd: 2, preco: 10.00 }, ativo: true },
 ];
 
@@ -58,7 +64,6 @@ const AVISOS = [
   {
     id: "recesso",
     ativo: true,
-    sempre: true,
     imagem: "Aviso de Recesso OpenBox.png",
     botao: "Ok",
   },
@@ -127,6 +132,7 @@ function precoEmpresa(p, e) {
 }
 // Preço final = o MENOR entre normal, oferta e desconto da empresa
 function precoFinal(p) {
+  if (p.emBreve || p.normal == null) return { preco: p.normal, de: null };
   let preco = p.normal;
   if (p.ofertaPreco != null && p.ofertaPreco < preco) preco = p.ofertaPreco;
   const ve = precoEmpresa(p, empresaAtual);
@@ -136,14 +142,20 @@ function precoFinal(p) {
 
 const itens = PRODUTOS.filter(p => p.ativo !== false).map(p => {
   const sabores = (p.sabores || []).map(s => typeof s === "string" ? { nome: s } : s);
-  const esgotado = p.esgotado === true || (sabores.length > 0 && sabores.every(s => s.esgotado === true));
-  const promo = vigente(p.promo) ? p.promo : null;
-  const ofertaOn = vigente(p.oferta) && p.oferta.preco < p.preco;
-  const base = { ...p, sabores, esgotado, promo, normal: p.preco, ofertaPreco: ofertaOn ? p.oferta.preco : null };
+  // Estado: esgotado > em breve > normal. Sem nenhum sabor disponível, o produto inteiro muda de estado.
+  let esgotado = p.esgotado === true;
+  let emBreve = !esgotado && !!p.emBreve;
+  if (!esgotado && !emBreve && sabores.length > 0 && !sabores.some(s => !s.esgotado && !s.emBreve)) {
+    if (sabores.every(s => s.emBreve && !s.esgotado)) emBreve = true; else esgotado = true;
+  }
+  const previsao = emBreve && typeof p.emBreve === "string" ? p.emBreve : "";
+  const promo = vigente(p.promo) && !emBreve ? p.promo : null;
+  const ofertaOn = !emBreve && vigente(p.oferta) && p.oferta.preco < p.preco;
+  const base = { ...p, sabores, esgotado, emBreve, previsao, promo, normal: p.preco, ofertaPreco: ofertaOn ? p.oferta.preco : null };
   const r = precoFinal(base);
   return { ...base, preco: r.preco, precoDe: r.de };
 });
-const disponiveis = p => p.sabores.filter(s => !s.esgotado).length;
+const disponiveis = p => p.sabores.filter(s => !s.esgotado && !s.emBreve).length;
 
 // Agrupa por tipo (cada seção na ordem em que o tipo aparece primeiro)
 const nomeTipo = p => p.tipo || "Outros";
@@ -180,7 +192,7 @@ function textoPromo(p, q) {
   return { texto: `Leve ${qtd} por ${brl(preco)}` + (economia > 0 ? ` (economize ${brl(economia)})` : ""), ativa: false };
 }
 
-const precoHtml = p => p.precoDe
+const precoHtml = p => p.preco == null ? "" : p.precoDe
   ? `<div class="item-de">De ${brl(p.precoDe)}</div><div class="item-preco">Por ${brl(p.preco)}</div>`
   : `<div class="item-preco">${brl(p.preco)}</div>`;
 
@@ -196,9 +208,11 @@ itens.forEach((p, i) => {
   }
   secoes[secoes.length - 1].idx.push(i);
   const li = document.createElement("li");
-  li.className = "item" + (p.esgotado ? " esgotado" : "");
+  li.className = "item" + (p.esgotado ? " esgotado" : "") + (p.emBreve ? " embreve" : "");
   const controle = p.esgotado
     ? `<span class="tag-esgotado">Esgotado</span>`
+    : p.emBreve
+    ? `<span class="tag-embreve">Em breve</span>`
     : temSabores(p)
     ? `<button type="button" class="btn-sabores" id="s${i}" data-abrir="${i}" aria-label="Escolher sabores de ${p.nome}">+ Sabores</button>`
     : `<div class="qtd">
@@ -212,7 +226,8 @@ itens.forEach((p, i) => {
       <div class="item-nome">${p.nome}</div>
       ${p.descricao ? `<div class="item-desc">${p.descricao}</div>` : ""}
       <div class="item-precos" id="pr${i}">${precoHtml(p)}</div>
-      ${temSabores(p) && !p.esgotado ? `<button type="button" class="item-sabores" id="l${i}" data-abrir="${i}">Ver sabores (${disponiveis(p)})</button>` : ""}
+      ${p.previsao ? `<div class="item-previsao">${p.previsao}</div>` : ""}
+      ${temSabores(p) && !p.esgotado && !p.emBreve ? `<button type="button" class="item-sabores" id="l${i}" data-abrir="${i}">Ver sabores (${disponiveis(p)})</button>` : ""}
       ${p.promo && !p.esgotado ? `<div class="item-promo" id="p${i}">${textoPromo(p, 0).texto}</div>` : ""}
     </div>
     ${controle}`;
@@ -264,7 +279,8 @@ function abrirFolha(i, origem) {
   $("folha-titulo").textContent = p.nome;
   $("folha-sub").textContent = [p.descricao, p.precoDe ? `de ${brl(p.precoDe)} por ${brl(p.preco)}` : brl(p.preco)].filter(Boolean).join(" · ");
   folhaLista.innerHTML = p.sabores.map((s, k) => s.esgotado ? `
-    <li class="sabor-esgotado"><span>${s.nome}</span><span class="tag-esgotado">Esgotado</span></li>` : `
+    <li class="sabor-esgotado"><span>${s.nome}</span><span class="tag-esgotado">Esgotado</span></li>` : s.emBreve ? `
+    <li class="sabor-embreve"><span>${s.nome}${typeof s.emBreve === "string" ? `<small>${s.emBreve}</small>` : ""}</span><span class="tag-embreve">Em breve</span></li>` : `
     <li><span>${s.nome}</span>
       <div class="qtd">
         <button type="button" class="menos${sab[i][k] ? " ativo" : ""}" id="fm${k}" aria-label="Remover ${s.nome}" data-f="${k}" data-d="-1">−</button>
@@ -337,7 +353,7 @@ const filtro = { texto: "", tipo: "", precoMax: null, soPromo: false };
 
 function passa(p, f) {
   if (f.tipo && p.tipo !== f.tipo) return false;
-  if (f.precoMax !== null && p.preco > f.precoMax) return false;
+  if (f.precoMax !== null && (p.preco == null || p.preco > f.precoMax)) return false;
   if (f.soPromo && !(p.promo || p.precoDe)) return false;
   const alvo = norm([p.nome, p.descricao, p.tipo, ...p.sabores.map(s => s.nome)].join(" "));
   return norm(f.texto).split(/\s+/).filter(Boolean).every(w => alvo.includes(w));
